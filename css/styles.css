@@ -261,19 +261,6 @@ body.loader-open { overflow: hidden; }
   0%, 100% { opacity: .5; transform: translate(-50%, -50%) scale(.9); }
   50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
 }
-.loader-road {
-  position: absolute; left: 50%; bottom: 74px; z-index: 1;
-  width: 100vw; height: 2px;
-  transform: translateX(-50%);
-  background: repeating-linear-gradient(90deg, rgba(247, 241, 227, .42) 0 38px, transparent 38px 86px);
-  background-size: 86px 100%;
-  animation: loader-road-move .55s linear infinite;
-  opacity: .85; pointer-events: none;
-}
-@keyframes loader-road-move {
-  from { background-position-x: 0; }
-  to { background-position-x: 86px; }
-}
 .loader-progress {
   position: absolute; left: 50%; bottom: -34px; z-index: 2;
   transform: translateX(-50%);
@@ -313,7 +300,6 @@ body.loader-open { overflow: hidden; }
 @media (max-width: 560px) {
   .loader-stage { height: 260px; }
   .loader-truck { bottom: 25px; }
-  .loader-road { bottom: 48px; }
   .loader-progress { bottom: -22px; }
 }
 
@@ -2138,6 +2124,83 @@ html.motion-paused *::after { animation-play-state: paused !important; }
   .hero-visual { height: 290px; }
   .hero-art { width: min(100vw, 460px); top: 55%; }
   .hero-copy::before { width: 140%; height: 130%; }
+}
+
+/* Fleet page opens on a dark section, so the transparent header would be
+   unreadable at the top. Give it the solid scrolled bar at all times. */
+.page-fleet .site-header {
+  padding-block: 0;
+  background: rgba(247, 241, 227, .9);
+  box-shadow: 0 1px 0 rgba(11, 61, 46, .08), 0 22px 44px -36px rgba(8, 43, 32, .45);
+}
+
+/* Quote form: keep fields below the floated legend. Flex containers would
+   otherwise shrink to zero width beside the float (Service select collapsed). */
+.form-step > .field,
+.form-step > .field-row { clear: both; }
+
+/* ==========================================================================
+   Footer polish — accent bar, soft glow, CTA strip, tidier columns
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 88% 0%, rgba(255, 184, 31, .10), transparent 65%),
+    linear-gradient(180deg, #0A3527 0%, var(--green-900) 100%);
+  padding-top: clamp(3.4rem, 6.5vw, 5.5rem);
+}
+.site-footer::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--marigold), var(--clay));
+}
+.footer-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.2rem 2rem;
+  padding-bottom: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: clamp(2rem, 4vw, 2.8rem);
+  border-bottom: 1px solid rgba(247, 241, 227, .12);
+}
+.footer-cta-title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.25rem, 1.05rem + .9vw, 1.8rem);
+  letter-spacing: -.025em; color: var(--cream);
+}
+.footer-cta-sub { margin-top: .4rem; font-size: .96rem; color: rgba(247, 241, 227, .64); max-width: 48ch; }
+.footer-cta-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.footer-cta-actions .btn { text-decoration: none; }
+.site-footer .brand,
+.site-footer .brand .brand-text,
+.site-footer .brand .brand-sub { color: var(--cream); }
+.site-footer .brand .brand-sub { color: rgba(247, 241, 227, .66); }
+.footer-brand .brand { display: inline-flex; align-items: center; gap: .75rem; }
+.footer-brand .brand-text {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.2rem;
+  letter-spacing: -.02em; line-height: 1; display: flex; flex-direction: column; gap: .22rem;
+}
+.footer-col h3 {
+  font-family: var(--font-body); font-weight: 700; font-size: .76rem;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--marigold);
+  margin-bottom: 1.1rem;
+}
+.footer-col ul { gap: .6rem; }
+.footer-col a { display: inline-block; transition: color .2s var(--ease-out), transform .25s var(--ease-out); }
+.footer-col a:hover { transform: translateX(3px); }
+.footer-contact address {
+  font-style: normal; font-size: .97rem; line-height: 1.65;
+  margin-bottom: .8rem; color: rgba(247, 241, 227, .78);
+}
+.footer-contact p { margin-bottom: .4rem; }
+.footer-contact a { display: inline; }
+.footer-contact a:hover { transform: none; }
+.footer-hours { color: rgba(247, 241, 227, .55) !important; margin-top: .7rem; }
+.footer-base {
+  border-top: 1px solid rgba(247, 241, 227, .12);
+  font-size: .82rem; letter-spacing: .01em;
+}
+@media (max-width: 640px) {
+  .footer-cta-actions { width: 100%; }
+  .footer-cta-actions .btn { flex: 1 1 auto; }
 }
 
 /* ==========================================================================

@@ -42,7 +42,68 @@
   </header><div class="nav-scrim" id="nav-scrim" hidden></div>
   <main id="main"><section class="section quote" aria-labelledby="quote-title"><div class="container quote-grid"><div class="quote-copy"><h2 id="quote-title">Tell us what you’re moving</h2><p>Send the details and a dispatcher will call you back within two hours with a fixed rate.</p><div class="quote-contact"><a href="tel:+922134567890" class="contact-line"><span class="contact-label">Dispatch desk</span><span class="contact-value">021 3456 7890</span></a><a href="https://wa.me/923001234567" class="contact-line" target="_blank" rel="noopener"><span class="contact-label">WhatsApp</span><span class="contact-value">0300 123 4567</span></a><a href="mailto:quotes@rastalogistics.pk" class="contact-line"><span class="contact-label">Email</span><span class="contact-value">quotes@rastalogistics.pk</span></a></div></div>
   <form class="quote-form" id="quote-form" novalidate><div class="form-progress" aria-hidden="true"><span class="progress-label" id="progress-label">Step 1 of 3 · Your cargo</span><span class="progress-bar"><span class="progress-fill" id="progress-fill"></span></span></div><fieldset class="form-step is-active" data-step="1"><legend>What are you moving?</legend><div class="field"><label for="q-service">Service</label><select id="q-service" name="service" required><option value="" selected disabled>Choose a service</option><option>Full truckload (FTL)</option><option>Part load / consolidated</option><option>Cold chain / reefer</option><option>Project cargo / heavy</option><option>China–Pakistan / port clearance</option></select><p class="field-error" id="err-q-service" hidden></p></div><div class="field-row"><div class="field"><label for="q-from">Pickup city</label><select id="q-from" name="from" required><option value="" selected disabled>Select city</option></select><p class="field-error" id="err-q-from" hidden></p></div><div class="field"><label for="q-to">Delivery city</label><select id="q-to" name="to" required><option value="" selected disabled>Select city</option></select><p class="field-error" id="err-q-to" hidden></p></div></div><div class="field-row"><div class="field"><label for="q-weight">Weight (tons) <span class="label-opt">optional</span></label><input id="q-weight" name="weight" type="number" min="0" max="200" step="0.5" placeholder="e.g. 12"></div><div class="field"><label for="q-goods">Goods <span class="label-opt">optional</span></label><input id="q-goods" name="goods" type="text" maxlength="80" placeholder="e.g. Textile bales"></div></div><div class="form-actions"><span></span><button class="btn btn-primary" type="button" data-next>Continue</button></div></fieldset><fieldset class="form-step" data-step="2"><legend>When, and who’s sending it?</legend><div class="field-row"><div class="field"><label for="q-date">Pickup date</label><input id="q-date" name="date" type="date" required><p class="field-error" id="err-q-date" hidden></p></div><div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" autocomplete="name" required maxlength="60"><p class="field-error" id="err-q-name" hidden></p></div></div><div class="field-row"><div class="field"><label for="q-phone">Phone or WhatsApp</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required placeholder="03xx xxxxxxx" maxlength="24"><p class="field-error" id="err-q-phone" hidden></p></div><div class="field"><label for="q-company">Company <span class="label-opt">optional</span></label><input id="q-company" name="company" type="text" autocomplete="organization" maxlength="80"></div></div><div class="form-actions"><button class="btn btn-ghost-dark" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Review</button></div></fieldset><fieldset class="form-step" data-step="3"><legend>Check and send</legend><dl class="review" id="review-list"></dl><p class="form-legal">By sending this you agree that Rasta Logistics may contact you about this shipment.</p><div class="form-actions"><button class="btn btn-ghost-dark" type="button" data-back>Back</button><button class="btn btn-primary" type="submit">Request my quote</button></div></fieldset><div class="form-success" id="form-success" hidden tabindex="-1"><h3 id="success-title">Request received</h3><p id="success-text"></p><button class="btn btn-ghost-dark" type="button" id="quote-reset">Send another request</button></div></form></div></section></main>
-  <footer class="site-footer"><div class="container footer-base"><p>© <span id="year">2026</span> Rasta Logistics (Pvt) Ltd.</p><p>NTN 1234567-8 · Licensed by NHA</p></div></footer>
+    <footer class="site-footer">
+    <div class="container footer-cta">
+      <div>
+        <p class="footer-cta-title">Ready to move your cargo?</p>
+        <p class="footer-cta-sub">Tell us the load and a dispatcher calls back with a fixed rate within two hours.</p>
+      </div>
+      <div class="footer-cta-actions">
+        <a class="btn btn-primary" href="quote.html">Get a quote</a>
+        <a class="btn btn-ghost" href="tel:+922134567890">021 3456 7890</a>
+      </div>
+    </div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="../index.html" aria-label="Rasta Logistics — home">
+          <svg class="brand-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="10" fill="#FFB81F"/>
+            <path d="M8 29c4.5-9 9-13 12.5-13 3 0 3.2 3.2.6 5.2-3.1 2.4-4 6.3 1.4 7.8" fill="none" stroke="#0B3D2E" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="27.5" cy="13.5" r="3.2" fill="#0B3D2E"/>
+          </svg>
+          <span class="brand-text">Rasta<span class="brand-sub">Logistics</span></span>
+        </a>
+        <p class="footer-tag">Har bojh, hamari zimmedari.</p>
+        <p class="footer-tag-ur" lang="ur" dir="rtl">ہر بوجھ، ہماری ذمہ داری۔</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="services.html#svc-ftl">Full truckload</a></li>
+          <li><a href="services.html#svc-part">Part load</a></li>
+          <li><a href="services.html#svc-cold">Cold chain</a></li>
+          <li><a href="services.html#svc-project">Project cargo</a></li>
+          <li><a href="services.html#svc-import">Port clearance</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Company">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="process.html">How it works</a></li>
+          <li><a href="fleet.html">Our fleet</a></li>
+          <li><a href="tracking.html">Track a shipment</a></li>
+          <li><a href="quote.html">Get a quote</a></li>
+          <li><a href="login.html">Client login</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-contact">
+        <h3>Contact</h3>
+        <address>
+          Plot 14-C, Korangi Industrial Area,<br>Karachi 74900, Pakistan
+        </address>
+        <p><a href="tel:+922134567890">021 3456 7890</a></p>
+        <p><a href="mailto:quotes@rastalogistics.pk">quotes@rastalogistics.pk</a></p>
+        <p class="footer-hours">Mon–Sat · 9am–8pm</p>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <p>© <span id="year">2026</span> Rasta Logistics (Pvt) Ltd. All rights reserved.</p>
+      <p>NTN 1234567-8 · Licensed by NHA &amp; Pakistan Freight Forwarders Association</p>
+    </div>
+  </footer>
   <script src="../js/geo.js" defer></script><script src="../js/main.js" defer></script><script src="../js/quote.js" defer></script>
   <script src="../js/nav-controls.js" defer></script>
 </body>

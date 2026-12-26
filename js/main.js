@@ -941,8 +941,8 @@
           dd.classList.add('is-rolling');
           dd.setAttribute('aria-label', target);
 
-          const tick = (now) => {
-            const progress = Math.min(1, (now - started) / duration);
+          const tick = () => {
+            const progress = Math.min(1, (performance.now() - started) / duration);
             if (progress < 1) {
               if (progress < 0.78) {
                 dd.textContent = randomDigits(target);
@@ -951,7 +951,7 @@
                 const k = Math.ceil(((progress - 0.78) / 0.22) * target.length);
                 dd.textContent = target.slice(0, k) + randomDigits(target.slice(k));
               }
-              window.setTimeout(() => window.requestAnimationFrame(tick), 55 + progress * 110);
+              window.setTimeout(tick, 55 + progress * 110);
             } else {
               dd.textContent = target;
               dd.classList.remove('is-rolling');
@@ -962,24 +962,30 @@
               }, 550);
             }
           };
-          window.requestAnimationFrame(tick);
+          tick();
         });
       }, startDelay);
     };
 
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            play();
-            io.disconnect();
-          }
-        });
-      }, { threshold: 0.3 });
-      io.observe(stats);
-    } else {
+    const inView = () => {
+      const rect = stats.getBoundingClientRect();
+      return rect.top < window.innerHeight && rect.bottom > 0;
+    };
+
+    if (inView() || !('IntersectionObserver' in window)) {
       play();
+      return;
     }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          play();
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    io.observe(stats);
   }
 
   /* ======================================================================

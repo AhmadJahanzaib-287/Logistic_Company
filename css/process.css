@@ -136,3 +136,11 @@
   .process-sky { height: 300px; }
   .process-status { left: .75rem; bottom: .75rem; min-width: 150px; }
 }
+
+/* Sub-page layout: clear the fixed header and balance the vertical space */
+main > .process {
+  padding-top: clamp(7rem, 15vh, 9.5rem);
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+  min-height: 0;
+  align-items: flex-start;
+}
