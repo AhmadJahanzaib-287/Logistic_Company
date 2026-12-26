@@ -11,28 +11,42 @@
 </head>
 <body>
   <header class="site-header" id="site-header">
-    <div class="container header-row">
+    <div class="header-bar">
       <a class="brand" href="../index.html" aria-label="Rasta Logistics — home">
-        <svg class="brand-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="currentColor" class="brand-mark-bg"/><path d="M8 29c4.5-9 9-13 12.5-13 3 0 3.2 3.2.6 5.2-3.1 2.4-4 6.3 1.4 7.8" fill="none" stroke="#FFB81F" stroke-width="3.4" stroke-linecap="round"/><circle cx="27.5" cy="13.5" r="3.2" fill="#F7F1E3"/></svg>
-        <span class="brand-text">Rasta<span class="brand-sub">Logistics</span></span>
+        <span class="brand-word" aria-hidden="true"><span>R</span><span class="brand-accent">A</span><span>S</span><span>T</span><span>A</span></span>
+        <span class="brand-sub">Logistics</span>
       </a>
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
-        <ul>
-          <li><a href="../index.html">Home</a></li>
-          <li><a class="is-active" href="services.html">Services</a></li>
-          <li><a href="process.html">How it works</a></li>
-          <li><a href="fleet.html">Fleet</a></li>
-          <li><a href="tracking.html">Track shipment</a></li>
-          <li><a href="quote.html">Get a quote</a></li>
-        </ul>
-        <div class="nav-foot"><a class="nav-phone" href="tel:+922134567890">021 3456 7890</a><a class="btn btn-primary btn-sm" href="quote.html">Get a quote</a></div>
-      </nav>
       <div class="header-actions">
-        <a class="header-phone" href="tel:+922134567890">021 3456 7890</a>
-        <a class="btn btn-primary btn-sm header-cta" href="quote.html">Get a quote</a>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+        <button class="pill-btn icon-btn" id="lang-toggle" type="button" aria-label="Switch language" title="Language"><span id="lang-label">EN</span></button>
+        <a class="pill-btn pill-ghost header-contact" href="quote.html">Contact us</a>
+        <button class="pill-btn pill-dark nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span class="nav-toggle-label">Menu</span>
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
       </div>
     </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+      <div class="nav-head">
+        <span class="nav-head-title">Menu</span>
+        <button class="nav-close" type="button" data-nav-close aria-label="Close menu">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a class="is-active" href="services.html">Services</a></li>
+        <li><a href="process.html">How it works</a></li>
+        <li><a href="fleet.html">Fleet</a></li>
+        <li><a href="tracking.html">Track shipment</a></li>
+        <li><a href="quote.html">Get a quote</a></li>
+      </ul>
+      <div class="nav-foot">
+        <a class="nav-phone" href="tel:+922134567890">021 3456 7890</a>
+        <a class="btn btn-ghost-dark btn-sm" href="login.html">Client login</a>
+        <a class="btn btn-primary btn-sm" href="quote.html">Get a quote</a>
+      </div>
+      <p class="nav-note">Har bojh, hamari zimmedari. <span lang="ur" dir="rtl">ہر بوجھ، ہماری ذمہ داری۔</span></p>
+    </nav>
   </header>
   <div class="nav-scrim" id="nav-scrim" hidden></div>
 
@@ -59,5 +73,6 @@
   <script src="../js/geo.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/services.js" defer></script>
+  <script src="../js/nav-controls.js" defer></script>
 </body>
 </html>

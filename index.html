@@ -12,12 +12,15 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/Yellow Cargo Truck Cutout.png" as="image">
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="loader-open">
   <div class="page-loader" id="page-loader" role="status" aria-label="Loading Rasta Logistics">
     <div class="loader-stage" aria-hidden="true">
+      <span class="loader-glow"></span>
+      <span class="loader-road"></span>
       <div class="loader-truck">
         <img class="loader-truck-image" src="assets/Yellow Cargo Truck Cutout.png" alt="Yellow Rasta Logistics cargo truck">
         <div class="loader-container-mark">
@@ -30,6 +33,10 @@
         <span class="loader-wheel loader-wheel-three" aria-hidden="true"></span>
         <span class="loader-wheel loader-wheel-four" aria-hidden="true"></span>
       </div>
+      <div class="loader-progress">
+        <span class="loader-progress-track"><span class="loader-progress-fill"></span></span>
+        <span class="loader-progress-text">Dispatching your route<span class="loader-dots"><i></i><i></i><i></i></span></span>
+      </div>
     </div>
   </div>
 
@@ -37,65 +44,69 @@
 
   <!-- ============================== HEADER ============================== -->
   <header class="site-header" id="site-header">
-    <div class="container header-row">
+    <div class="header-bar">
       <a class="brand" href="#home" aria-label="Rasta Logistics — home">
-        <svg class="brand-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-          <rect x="1" y="1" width="38" height="38" rx="10" fill="currentColor" class="brand-mark-bg"/>
-          <path d="M8 29c4.5-9 9-13 12.5-13 3 0 3.2 3.2.6 5.2-3.1 2.4-4 6.3 1.4 7.8" fill="none" stroke="#FFB81F" stroke-width="3.4" stroke-linecap="round"/>
-          <circle cx="27.5" cy="13.5" r="3.2" fill="#F7F1E3"/>
-        </svg>
-        <span class="brand-text">Rasta<span class="brand-sub">Logistics</span></span>
+        <span class="brand-word" aria-hidden="true"><span>R</span><span class="brand-accent">A</span><span>S</span><span>T</span><span>A</span></span>
+        <span class="brand-sub">Logistics</span>
       </a>
 
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
-        <ul>
-          <li><a class="is-active" href="#home">Home</a></li>
-          <li><a href="pages/services.html">Services</a></li>
-          <li><a href="pages/process.html">How it works</a></li>
-          <li><a href="pages/fleet.html">Fleet</a></li>
-          <li><a href="pages/tracking.html">Track shipment</a></li>
-          <li><a href="pages/quote.html">Get a quote</a></li>
-        </ul>
-        <div class="nav-foot">
-          <a class="nav-phone" href="tel:+922134567890">021 3456 7890</a>
-          <a class="btn btn-primary btn-sm" href="pages/quote.html">Get a quote</a>
-        </div>
-      </nav>
-
       <div class="header-actions">
-        <a class="header-phone" href="tel:+922134567890" aria-label="Call Rasta Logistics at 021 3456 7890">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-          <span>021 3456 7890</span>
-        </a>
-        <a class="btn btn-primary btn-sm header-cta" href="pages/quote.html">Get a quote</a>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-          <span></span><span></span>
+        <button class="pill-btn icon-btn" id="lang-toggle" type="button" aria-label="Switch language to Urdu" title="Switch language"><span id="lang-label">EN</span></button>
+        <a class="pill-btn pill-ghost header-contact" href="pages/quote.html">Contact us</a>
+        <button class="pill-btn pill-dark nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span class="nav-toggle-label">Menu</span>
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
         </button>
       </div>
     </div>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+      <div class="nav-head">
+        <span class="nav-head-title">Menu</span>
+        <button class="nav-close" type="button" data-nav-close aria-label="Close menu">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <ul>
+        <li><a class="is-active" href="#home">Home</a></li>
+        <li><a href="pages/services.html">Services</a></li>
+        <li><a href="pages/process.html">How it works</a></li>
+        <li><a href="pages/fleet.html">Fleet</a></li>
+        <li><a href="pages/tracking.html">Track shipment</a></li>
+        <li><a href="pages/quote.html">Get a quote</a></li>
+      </ul>
+      <div class="nav-foot">
+        <a class="nav-phone" href="tel:+922134567890">021 3456 7890</a>
+        <a class="btn btn-ghost-dark btn-sm" href="pages/login.html">Client login</a>
+        <a class="btn btn-primary btn-sm" href="pages/quote.html">Get a quote</a>
+      </div>
+      <p class="nav-note">Har bojh, hamari zimmedari. <span lang="ur" dir="rtl">ہر بوجھ، ہماری ذمہ داری۔</span></p>
+    </nav>
   </header>
   <div class="nav-scrim" id="nav-scrim" hidden></div>
 
   <main id="main">
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-visual" aria-hidden="true">
+        <img class="hero-art" src="assets/Yellow Cargo Truck Cutout.png" alt="" width="2115" height="744" fetchpriority="high">
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-eyebrow-row">
-            <p class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span><span>Karachi HQ · Running since 2008</span></p>
+            <p class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span><span class="lang-en">Karachi HQ · Running since 2008</span><span class="lang-ur" lang="ur" dir="rtl">کراچی ہیڈ آفس · 2008 سے</span></p>
             <p class="hero-urdu-tag" lang="ur" dir="rtl">ہر بوجھ، ہماری ذمہ داری</p>
           </div>
-          <h1 id="hero-title">Freight that reaches <span class="hero-accent">every corner</span> of Pakistan.</h1>
-          <p class="hero-lede">Full truckloads, part loads and cold-chain cargo across 32+ cities. One dispatcher, one live tracking link, one clear invoice — from Gwadar to Gilgit.</p>
+          <h1 id="hero-title"><span class="lang-en">Freight you don’t just book. You <span class="hero-accent">move</span> it, city to city.</span><span class="lang-ur hero-title-ur" lang="ur" dir="rtl">مال وہی جو منزل تک پہنچے۔</span></h1>
+          <p class="hero-lede"><span class="lang-en">Full truckloads, part loads and cold-chain cargo across 32+ cities. One dispatcher, one live tracking link, one clear invoice — from Gwadar to Gilgit.</span><span class="lang-ur hero-lede-ur" lang="ur" dir="rtl">فل ٹرک لوڈ، پارٹ لوڈ اور کولڈ چین کارگو — 32 سے زیادہ شہروں تک۔ ایک ڈسپیچر، ایک لائیو ٹریکنگ لنک، ایک صاف انوائس۔</span></p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg btn-with-icon" href="pages/quote.html">
-              <span>Get a quote</span>
+              <span class="lang-en">Get a quote</span><span class="lang-ur" lang="ur" dir="rtl">قیمت لیں</span>
               <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-ghost btn-lg btn-with-icon" href="pages/tracking.html">
               <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 17.5s5.5-4.9 5.5-9.2a5.5 5.5 0 0 0-11 0c0 4.3 5.5 9.2 5.5 9.2Z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="10" cy="8.3" r="2" fill="currentColor"/></svg>
-              <span>Track a shipment</span>
+              <span class="lang-en">Track a shipment</span><span class="lang-ur" lang="ur" dir="rtl">کھیپ ٹریک کریں</span>
             </a>
           </div>
           <ul class="hero-trust" aria-label="Service guarantees">
@@ -103,12 +114,14 @@
             <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 8.5 3.1 3.1L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Insured cargo</li>
             <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 8.5 3.1 3.1L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Live GPS link</li>
           </ul>
-          <dl class="hero-facts">
-            <div><dt>Since</dt><dd>2008</dd></div>
-            <div><dt>Trucks on road</dt><dd>120+</dd></div>
-            <div><dt>Cities served</dt><dd>32+</dd></div>
-            <div><dt>On-time rate</dt><dd>99.2%</dd></div>
-          </dl>
+          <div class="hero-stats">
+            <dl class="hero-facts">
+              <div><dt>Since</dt><dd>2008</dd></div>
+              <div><dt>Trucks on road</dt><dd>120+</dd></div>
+              <div><dt>Cities served</dt><dd>32+</dd></div>
+              <div><dt>On-time rate</dt><dd>99.2%</dd></div>
+            </dl>
+          </div>
         </div>
 
         <div class="hero-map-col">
@@ -297,39 +310,70 @@
     </section>
 
     <!-- ============================== PROCESS ============================== -->
-    <section class="section process" id="process" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section-head section-head-split">
-          <h2 id="process-title">Four steps from your call to your loading dock</h2>
-          <p>No long forms, no waiting for a callback. A real dispatcher picks up the phone and stays on your shipment until it’s signed for.</p>
-        </div>
+    <!-- The wrapper is tall on desktop; the section inside stays fixed while the
+         four steps play out with scroll, then the page continues to Fleet. -->
+    <div class="process-pin" id="process-pin">
+      <section class="section process" id="process" aria-labelledby="process-title">
+        <div class="container">
+          <div class="section-head section-head-split">
+            <h2 id="process-title">Four steps from your call to your loading dock</h2>
+            <p>No long forms, no waiting for a callback. A real dispatcher picks up the phone and stays on your shipment until it’s signed for.</p>
+          </div>
 
-        <div class="home-process-layout">
-          <ol class="steps home-process-steps" aria-label="Shipment process steps">
-            <li class="step is-active" data-process-step="0">
-              <button type="button" aria-label="Show step 1: Tell us the load">
-                <span class="step-num" aria-hidden="true">1</span>
-                <h3>Tell us the load</h3>
-                <p>Goods, weight, pickup and drop-off. WhatsApp a photo of the boxes if that’s easier. Takes two minutes.</p>
-              </button>
-            </li>
-          </ol>
-
-        </div>
-      </div>
-      <div class="process-road" aria-hidden="true">
-        <span class="process-road-line"></span>
-        <div class="process-stage">
-          <img class="process-scene process-crane-idle" src="assets/picup karaine.png" alt="">
-          <img class="process-scene process-crane-pick" src="assets/pic container.png" alt="">
-          <img class="process-scene process-load-scene" src="assets/load container.png" alt="">
-          <div class="process-truck-unit">
-            <img class="process-truck-img" src="assets/only truck.png" alt="">
-            <img class="process-container-img" src="assets/only container.png" alt="">
+          <div class="home-process-layout">
+            <ol class="steps home-process-steps" aria-label="Shipment process steps">
+              <li class="step is-active" data-process-step="0" aria-current="step">
+                <button type="button" aria-label="Show step 1: Tell us the load">
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <h3>Tell us the load</h3>
+                  <p>Goods, weight, pickup and drop-off. Takes two minutes.</p>
+                </button>
+              </li>
+              <li class="step" data-process-step="1">
+                <button type="button" aria-label="Show step 2: Get a fixed rate">
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <h3>Get a fixed rate</h3>
+                  <p>One number covering the truck, fuel and tolls.</p>
+                </button>
+              </li>
+              <li class="step" data-process-step="2">
+                <button type="button" aria-label="Show step 3: We pick up">
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <h3>We pick up</h3>
+                  <p>We load, count and seal the cargo, then send your tracking number.</p>
+                </button>
+              </li>
+              <li class="step" data-process-step="3">
+                <button type="button" aria-label="Show step 4: Track it to the gate">
+                  <span class="step-num" aria-hidden="true">4</span>
+                  <h3>Track it to the gate</h3>
+                  <p>Live location and proof of delivery when it arrives.</p>
+                </button>
+              </li>
+            </ol>
+            <p class="process-counter" aria-hidden="true">
+              <span class="process-counter-current">01</span>
+              <span class="process-counter-total">/ 04</span>
+            </p>
+            <p class="process-hint" aria-hidden="true">Scroll for the next step</p>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="process-road" aria-hidden="true">
+          <span class="process-road-line"></span>
+          <div class="process-stage">
+            <img class="process-scene process-crane-idle" src="assets/picup karaine.png" alt="">
+            <img class="process-scene process-crane-pick" src="assets/pic container.png" alt="">
+            <img class="process-scene process-load-scene" src="assets/load container.png" alt="">
+            <div class="process-truck-unit">
+              <img class="process-truck-img" src="assets/only truck.png" alt="">
+              <img class="process-container-img" src="assets/only container.png" alt="">
+            </div>
+            <span class="process-dust process-dust-brake"></span>
+            <span class="process-dust process-dust-start"></span>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- ============================== FLEET ============================== -->
     <section class="section fleet" id="fleet" aria-labelledby="fleet-title">
@@ -624,6 +668,7 @@
           <li><a href="pages/fleet.html">Our fleet</a></li>
           <li><a href="pages/tracking.html">Track a shipment</a></li>
           <li><a href="pages/quote.html">Get a quote</a></li>
+          <li><a href="pages/login.html">Client login</a></li>
         </ul>
       </nav>
 
@@ -645,5 +690,6 @@
 
   <script src="js/geo.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/nav-controls.js" defer></script>
 </body>
 </html>

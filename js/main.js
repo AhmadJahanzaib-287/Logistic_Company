@@ -19,54 +19,7 @@
     return el;
   };
 
-  /* ======================================================================
-     Header & mobile navigation
-     ====================================================================== */
-  function initHeader() {
-    const header = $('#site-header');
-    const toggle = $('#nav-toggle');
-    const nav = $('#primary-nav');
-    const scrim = $('#nav-scrim');
-
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    const setOpen = (open) => {
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      nav.classList.toggle('is-open', open);
-      document.body.classList.toggle('nav-open', open);
-      scrim.hidden = !open;
-      if (open) {
-        const first = $('a', nav);
-        if (first) first.focus({ preventScroll: true });
-      }
-    };
-
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      setOpen(open);
-      if (!open) toggle.focus({ preventScroll: true });
-    });
-
-    scrim.addEventListener('click', () => { setOpen(false); toggle.focus({ preventScroll: true }); });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus({ preventScroll: true });
-      }
-    });
-
-    $$('a', nav).forEach((a) => a.addEventListener('click', () => {
-      if (toggle.getAttribute('aria-expanded') === 'true') setOpen(false);
-    }));
-
-    // Close the drawer if the viewport grows past the mobile breakpoint.
-    const mq = window.matchMedia('(min-width: 921px)');
-    mq.addEventListener('change', (e) => { if (e.matches && toggle.getAttribute('aria-expanded') === 'true') setOpen(false); });
-  }
+  /* Header, menu drawer and nav controls live in js/nav-controls.js. */
 
   /* ======================================================================
      Branded page loader
@@ -383,6 +336,12 @@
     let playing = false;
 
     const frame = (now) => {
+      // Hold the shipment in place while the visitor has paused motion.
+      if (document.documentElement.classList.contains('motion-paused')) {
+        start = null;
+        rafId = requestAnimationFrame(frame);
+        return;
+      }
       if (start === null) start = now;
       const elapsed = now - start;
       if (elapsed < TRAVEL_MS) {
@@ -583,49 +542,134 @@
   }
 
   /* ======================================================================
-     Quote form (3-step wizard)
+     Home process — pinned scroll steps
+     On desktop the section sticks to the screen while its tall wrapper is
+     scrolled. Scroll progress picks the active step and scrubs the 20s road
+     animation frame by frame, so the truck, reach stacker and dust move in
+     time with the steps. After step 4 the page scrolls on normally.
      ====================================================================== */
   function initHomeProcess() {
-    const visual = $('#home-process-visual');
+    const pin = $('#process-pin');
+    const section = $('#process');
     const steps = $$('.home-process-steps .step');
-    if (!visual || !steps.length) return;
+    if (!pin || !section || !steps.length) return;
 
-    const label = $('#home-process-step-label');
-    const title = $('#home-process-step-title');
+    const counter = $('.process-counter-current', pin);
+    const hint = $('.process-hint', pin);
+    const notice = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mq = window.matchMedia('(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+    const DURATION_MS = 20000;
 
-    const activate = (index) => {
-      visual.dataset.processPhase = String(index);
-      steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
-      if (label) label.textContent = `Step ${index + 1}`;
-      const heading = steps[index]?.querySelector('h3');
-      if (title) title.textContent = heading ? heading.textContent : '';
+    let pinned = false;
+    let anims = [];
+    let current = -1;
+    let ticking = false;
+
+    const setStep = (index) => {
+      const i = Math.max(0, Math.min(steps.length - 1, index));
+      if (i === current) return;
+      current = i;
+      steps.forEach((step, n) => {
+        const on = n === i;
+        step.classList.toggle('is-active', on);
+        if (on) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+      if (counter) counter.textContent = String(i + 1).padStart(2, '0');
+      if (hint) hint.textContent = i === steps.length - 1 ? 'Scroll to continue' : 'Scroll for the next step';
     };
 
-    steps.forEach((step, index) => {
-      const button = $('button', step);
-      if (button) {
-        button.addEventListener('click', () => activate(index));
-      }
-    });
+    const collectAnimations = () => $$('.process-scene, .process-truck-unit, .process-container-img, .process-dust')
+      .flatMap((el) => (el.getAnimations ? el.getAnimations() : []))
+      .filter((a) => a.animationName && a.animationName.indexOf('process-') === 0);
 
-    if (!('IntersectionObserver' in window)) {
-      activate(0);
-      return;
+    const holdAnimations = () => {
+      anims.forEach((a) => { a.pause(); });
+    };
+
+    const apply = () => {
+      ticking = false;
+      if (!pinned) return;
+      const distance = pin.offsetHeight - window.innerHeight;
+      const rect = pin.getBoundingClientRect();
+      const progress = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0;
+      const time = progress * DURATION_MS;
+      anims.forEach((a) => {
+        if (a.playState !== 'paused') a.pause();
+        a.currentTime = time;
+      });
+      setStep(Math.floor(progress * steps.length));
+    };
+
+    const requestApply = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(apply);
+    };
+
+    const enable = () => {
+      pinned = true;
+      pin.classList.add('is-pinned');
+      anims = collectAnimations();
+      holdAnimations();
+      current = -1;
+      apply();
+    };
+
+    const disable = () => {
+      pinned = false;
+      pin.classList.remove('is-pinned');
+      anims.forEach((a) => { a.play(); });
+      anims = [];
+      current = -1;
+      setStep(0);
+    };
+
+    // Slides step 1 in as soon as the section reaches the screen.
+    if ('IntersectionObserver' in window) {
+      const reveal = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        pin.classList.add('is-live');
+        reveal.disconnect();
+      }, { threshold: 0.35 });
+      reveal.observe(section);
+    } else {
+      pin.classList.add('is-live');
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      activate(steps.indexOf(visible.target));
-    }, {
-      threshold: [0.35, 0.55, 0.75],
-      rootMargin: '-28% 0px -28% 0px',
+    window.addEventListener('scroll', requestApply, { passive: true });
+    window.addEventListener('resize', () => { if (pinned) requestApply(); }, { passive: true });
+    window.addEventListener('load', () => {
+      if (!pinned) return;
+      anims = collectAnimations();
+      holdAnimations();
+      requestApply();
     });
 
-    steps.forEach((step) => observer.observe(step));
-    activate(0);
+    // The pause-motion button toggles a class on <html>; keep the scrub paused.
+    if ('MutationObserver' in window) {
+      new MutationObserver(() => { if (pinned) holdAnimations(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    // Clicking a step scrolls straight to that part of the pinned run.
+    steps.forEach((step, i) => {
+      const button = $('button', step);
+      if (!button) return;
+      button.addEventListener('click', () => {
+        if (!pinned) { setStep(i); return; }
+        const top = pin.getBoundingClientRect().top + window.scrollY;
+        const distance = pin.offsetHeight - window.innerHeight;
+        window.scrollTo({ top: top + distance * ((i + 0.5) / steps.length), behavior: 'smooth' });
+      });
+    });
+
+    const sync = () => { if (mq.matches) enable(); else disable(); };
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+    else if (mq.addListener) mq.addListener(sync);
+    if (notice && notice.addEventListener) notice.addEventListener('change', sync);
+
+    sync();
   }
 
   function initQuoteForm() {
@@ -823,6 +867,28 @@
       window.setTimeout(() => {
         const name = $('#q-name').value.trim().split(/\s+/)[0];
         const ref = makeRef();
+        // Keep the request on this device so the admin dashboard can list it.
+        try {
+          const key = 'rasta_quotes';
+          const list = JSON.parse(window.localStorage.getItem(key) || '[]');
+          if (Array.isArray(list)) {
+            list.unshift({
+              ref,
+              service: $('#q-service').value,
+              from: $('#q-from').value,
+              to: $('#q-to').value,
+              weight: $('#q-weight').value,
+              goods: $('#q-goods').value.trim(),
+              date: $('#q-date').value,
+              name: $('#q-name').value.trim(),
+              phone: $('#q-phone').value.trim(),
+              company: $('#q-company').value.trim(),
+              createdAt: new Date().toISOString(),
+              status: 'New',
+            });
+            window.localStorage.setItem(key, JSON.stringify(list.slice(0, 50)));
+          }
+        } catch (err) { /* storage is optional */ }
         $('#success-title').textContent = `Thanks, ${name}. Your request is with our dispatchers.`;
         $('#success-text').textContent = `We’ll call ${$('#q-phone').value.trim()} within two hours (Mon–Sat, 9am–8pm) with a fixed rate for ${$('#q-from').value} → ${$('#q-to').value}. Your reference is ${ref}.`;
         steps.forEach((fs) => fs.classList.remove('is-active'));
@@ -850,13 +916,80 @@
   }
 
   /* ======================================================================
+     Hero stats — numbers shuffle, then settle on the real values
+     ====================================================================== */
+  function initHeroStats() {
+    const stats = $('.hero-stats');
+    const dds = $$('.hero-facts dd');
+    if (!stats || !dds.length || reduceMotion) return;
+
+    const items = dds.map((dd, index) => ({ dd, target: dd.textContent.trim(), index }));
+    const randomDigits = (text) => text.replace(/\d/g, () => String(Math.floor(Math.random() * 10)));
+    let played = false;
+
+    const play = () => {
+      if (played) return;
+      played = true;
+
+      // Wait for the page loader to finish so the user sees the shuffle.
+      const startDelay = $('#page-loader') ? 3950 : 300;
+
+      window.setTimeout(() => {
+        items.forEach(({ dd, target, index }) => {
+          const duration = 1300 + index * 220;
+          const started = performance.now();
+          dd.classList.add('is-rolling');
+          dd.setAttribute('aria-label', target);
+
+          const tick = (now) => {
+            const progress = Math.min(1, (now - started) / duration);
+            if (progress < 1) {
+              if (progress < 0.78) {
+                dd.textContent = randomDigits(target);
+              } else {
+                // Settle the characters from left to right.
+                const k = Math.ceil(((progress - 0.78) / 0.22) * target.length);
+                dd.textContent = target.slice(0, k) + randomDigits(target.slice(k));
+              }
+              window.setTimeout(() => window.requestAnimationFrame(tick), 55 + progress * 110);
+            } else {
+              dd.textContent = target;
+              dd.classList.remove('is-rolling');
+              dd.classList.add('is-settled');
+              window.setTimeout(() => {
+                dd.classList.remove('is-settled');
+                dd.removeAttribute('aria-label');
+              }, 550);
+            }
+          };
+          window.requestAnimationFrame(tick);
+        });
+      }, startDelay);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            play();
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+      io.observe(stats);
+    } else {
+      play();
+    }
+  }
+
+  /* ======================================================================
      Boot
      ====================================================================== */
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  initHeader();
   initPageLoader();
+  initHeroStats();
   initPageMotion();
   initScrollSpy();
   initMap();
