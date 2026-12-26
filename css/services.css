@@ -1,0 +1,2 @@
+.page-eyebrow { color: var(--marigold-deep); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .65rem; }
+.page-section { min-height: calc(100vh - 74px); }

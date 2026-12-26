@@ -1,0 +1,138 @@
+.process { min-height: calc(100vh - 74px); display: flex; align-items: center; }
+.process-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+.process-steps {
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem 0;
+}
+.process-steps .step {
+  border-left: 2px solid var(--green-800);
+  opacity: .48;
+  transition: opacity .35s var(--ease-out), transform .35s var(--ease-out);
+}
+.process-steps .step.is-active {
+  opacity: 1;
+  transform: translateY(-4px);
+}
+.process-steps .step button {
+  display: block;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+.process-steps .step button:focus-visible { border-radius: 50%; }
+.process-animation {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #DCEBE4 0 72%, #303735 72% 100%);
+  border: 1px solid var(--green-100);
+  box-shadow: 0 26px 60px -38px rgba(8, 43, 32, .55);
+}
+.process-sky {
+  position: relative;
+  height: clamp(330px, 38vw, 460px);
+  overflow: hidden;
+}
+.process-crane,
+.process-loaded-crane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: opacity .45s var(--ease-out), transform .75s var(--ease-out);
+}
+.process-loaded-crane { opacity: 0; }
+.process-green-container {
+  position: absolute;
+  z-index: 3;
+  right: 28%;
+  top: 39%;
+  width: 24%;
+  height: 23%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #23755A, #0B3D2E);
+  border: 3px solid #082B20;
+  border-radius: 4px;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(.7rem, 1.6vw, 1.15rem);
+  font-weight: 800;
+  box-shadow: inset 0 0 0 3px rgba(247, 241, 227, .12);
+  opacity: 0;
+  transform: translateY(-34px) translateX(20px) rotate(-2deg);
+  transition: opacity .35s, transform .8s var(--ease-out), right .8s var(--ease-out), top .8s var(--ease-out);
+}
+.process-truck {
+  position: absolute;
+  z-index: 4;
+  left: 18%;
+  bottom: 3%;
+  width: 58%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateX(140%);
+  transition: opacity .35s, transform 1.1s var(--ease-out);
+}
+.process-status {
+  position: absolute;
+  left: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 8;
+  min-width: 180px;
+  padding: .75rem 1rem;
+  border-radius: var(--r-md);
+  background: rgba(247, 241, 227, .94);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(8, 43, 32, .15);
+}
+.process-status span {
+  display: block;
+  color: var(--green-600);
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.process-status strong { display: block; margin-top: .12rem; }
+.process-animation[data-phase="1"] .process-crane { transform: translateX(-3%); }
+.process-animation[data-phase="2"] .process-crane { opacity: 0; }
+.process-animation[data-phase="2"] .process-loaded-crane { opacity: 1; }
+.process-animation[data-phase="2"] .process-green-container {
+  opacity: 1;
+  top: 39%;
+  right: 28%;
+}
+.process-animation[data-phase="3"] .process-crane { opacity: 0; }
+.process-animation[data-phase="3"] .process-loaded-crane { opacity: 0; }
+.process-animation[data-phase="3"] .process-green-container {
+  opacity: 1;
+  top: 58%;
+  right: 40%;
+  transform: translateY(0) rotate(0);
+}
+.process-animation[data-phase="3"] .process-truck {
+  opacity: 1;
+  transform: translateX(0);
+}
+.process-animation[data-phase="4"] .process-crane { opacity: 0; }
+.process-animation[data-phase="4"] .process-green-container { opacity: 1; top: 58%; right: 40%; transform: rotate(0); }
+.process-animation[data-phase="4"] .process-truck { opacity: 1; transform: translateX(-80%) translateX(-62vw); }
+@media (max-width: 980px) {
+  .process-layout { grid-template-columns: 1fr; }
+  .process-animation { max-width: 680px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  .process-steps { grid-template-columns: 1fr; }
+  .process-sky { height: 300px; }
+  .process-status { left: .75rem; bottom: .75rem; min-width: 150px; }
+}
